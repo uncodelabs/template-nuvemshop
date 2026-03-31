@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Stack: Nuvemshop — Liquid + SCSS + FTP/CDN
+
+language: "pt-BR"
+early_access: false
+
+reviews:
+  profile: "chill"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_details: false
+  collapse_walkthrough: true
+
+auto_review:
+  enabled: true
+  drafts: false
+
+path_filters:
+  - "!**/node_modules/**"
+  - "!**/dist/**"
+  - "!**/*.min.js"
+  - "!**/*.min.css"
+  - "!static/img/**"
+  - "!static/fonts/**"
+
+path_instructions:
+  - path: "**/*.liquid"
+    instructions: |
+      Verifique injeção de variáveis não sanitizadas em templates Liquid.
+      Atenção a loops sem limites e objetos que podem ser nil sem fallback.
+      Ignore preferências de formatação.
+  - path: "**/*.scss"
+    instructions: |
+      Verifique seletores muito genéricos que podem conflitar com o tema base
+      da Nuvemshop. Prefira classes específicas a tags HTML nuas.
+      Verifique se há uso de !important desnecessário.
+  - path: "static/**"
+    instructions: |
+      Arquivos em static/ são servidos via CDN. Verifique se há arquivos
+      grandes (>500kb) ou formatos não otimizados para web.
+
+ignore_title_keywords:
+  - "WIP"
+  - "DO NOT MERGE"
+  - "wip"
+  - "chore"
+
+base_branches:
+  - "main"
+  - "master"
+  - "develop"
+
+chat:
+  auto_reply: true
